@@ -3,11 +3,332 @@
   <head>
     <meta charset="utf-8"/>
     <title id="head-title">test_report.html</title>
-      <link href="assets\style.css" rel="stylesheet" type="text/css"/>
+      <style type="text/css">body {
+  font-family: Helvetica, Arial, sans-serif;
+  font-size: 12px;
+  /* do not increase min-width as some may use split screens */
+  min-width: 800px;
+  color: #999;
+}
+
+h1 {
+  font-size: 24px;
+  color: black;
+}
+
+h2 {
+  font-size: 16px;
+  color: black;
+}
+
+p {
+  color: black;
+}
+
+a {
+  color: #999;
+}
+
+table {
+  border-collapse: collapse;
+}
+
+/******************************
+ * SUMMARY INFORMATION
+ ******************************/
+#environment td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  vertical-align: top;
+}
+#environment tr:nth-child(odd) {
+  background-color: #f6f6f6;
+}
+#environment ul {
+  margin: 0;
+  padding: 0 20px;
+}
+
+/******************************
+ * TEST RESULT COLORS
+ ******************************/
+span.passed,
+.passed .col-result {
+  color: green;
+}
+
+span.skipped,
+span.xfailed,
+span.rerun,
+.skipped .col-result,
+.xfailed .col-result,
+.rerun .col-result {
+  color: orange;
+}
+
+span.error,
+span.failed,
+span.xpassed,
+.error .col-result,
+.failed .col-result,
+.xpassed .col-result {
+  color: red;
+}
+
+.col-links__extra {
+  margin-right: 3px;
+}
+
+/******************************
+ * RESULTS TABLE
+ *
+ * 1. Table Layout
+ * 2. Extra
+ * 3. Sorting items
+ *
+ ******************************/
+/*------------------
+ * 1. Table Layout
+ *------------------*/
+#results-table {
+  border: 1px solid #e6e6e6;
+  color: #999;
+  font-size: 12px;
+  width: 100%;
+}
+#results-table th,
+#results-table td {
+  padding: 5px;
+  border: 1px solid #e6e6e6;
+  text-align: left;
+}
+#results-table th {
+  font-weight: bold;
+}
+
+/*------------------
+ * 2. Extra
+ *------------------*/
+.logwrapper {
+  max-height: 230px;
+  overflow-y: scroll;
+  background-color: #e6e6e6;
+}
+.logwrapper.expanded {
+  max-height: none;
+}
+.logwrapper.expanded .logexpander:after {
+  content: "collapse [-]";
+}
+.logwrapper .logexpander {
+  z-index: 1;
+  position: sticky;
+  top: 10px;
+  width: max-content;
+  border: 1px solid;
+  border-radius: 3px;
+  padding: 5px 7px;
+  margin: 10px 0 10px calc(100% - 80px);
+  cursor: pointer;
+  background-color: #e6e6e6;
+}
+.logwrapper .logexpander:after {
+  content: "expand [+]";
+}
+.logwrapper .logexpander:hover {
+  color: #000;
+  border-color: #000;
+}
+.logwrapper .log {
+  min-height: 40px;
+  position: relative;
+  top: -50px;
+  height: calc(100% + 50px);
+  border: 1px solid #e6e6e6;
+  color: black;
+  display: block;
+  font-family: "Courier New", Courier, monospace;
+  padding: 5px;
+  padding-right: 80px;
+  white-space: pre-wrap;
+}
+
+div.media {
+  border: 1px solid #e6e6e6;
+  float: right;
+  height: 240px;
+  margin: 0 5px;
+  overflow: hidden;
+  width: 320px;
+}
+
+.media-container {
+  display: grid;
+  grid-template-columns: 25px auto 25px;
+  align-items: center;
+  flex: 1 1;
+  overflow: hidden;
+  height: 200px;
+}
+
+.media-container--fullscreen {
+  grid-template-columns: 0px auto 0px;
+}
+
+.media-container__nav--right,
+.media-container__nav--left {
+  text-align: center;
+  cursor: pointer;
+}
+
+.media-container__viewport {
+  cursor: pointer;
+  text-align: center;
+  height: inherit;
+}
+.media-container__viewport img,
+.media-container__viewport video {
+  object-fit: cover;
+  width: 100%;
+  max-height: 100%;
+}
+
+.media__name,
+.media__counter {
+  display: flex;
+  flex-direction: row;
+  justify-content: space-around;
+  flex: 0 0 25px;
+  align-items: center;
+}
+
+.collapsible td:not(.col-links) {
+  cursor: pointer;
+}
+.collapsible td:not(.col-links):hover::after {
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+}
+
+.col-result {
+  width: 130px;
+}
+.col-result:hover::after {
+  content: " (hide details)";
+}
+
+.col-result.collapsed:hover::after {
+  content: " (show details)";
+}
+
+#environment-header h2:hover::after {
+  content: " (hide details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+#environment-header.collapsed h2:hover::after {
+  content: " (show details)";
+  color: #bbb;
+  font-style: italic;
+  cursor: pointer;
+  font-size: 12px;
+}
+
+/*------------------
+ * 3. Sorting items
+ *------------------*/
+.sortable {
+  cursor: pointer;
+}
+.sortable.desc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: -12.5px;
+  border: 10px solid #4caf50;
+  border-bottom: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+.sortable.asc:after {
+  content: " ";
+  position: relative;
+  left: 5px;
+  bottom: 12.5px;
+  border: 10px solid #4caf50;
+  border-top: 0;
+  border-left-color: transparent;
+  border-right-color: transparent;
+}
+
+.hidden, .summary__reload__button.hidden {
+  display: none;
+}
+
+.summary__data {
+  flex: 0 0 550px;
+}
+.summary__reload {
+  flex: 1 1;
+  display: flex;
+  justify-content: center;
+}
+.summary__reload__button {
+  flex: 0 0 300px;
+  display: flex;
+  color: white;
+  font-weight: bold;
+  background-color: #4caf50;
+  text-align: center;
+  justify-content: center;
+  align-items: center;
+  border-radius: 3px;
+  cursor: pointer;
+}
+.summary__reload__button:hover {
+  background-color: #46a049;
+}
+.summary__spacer {
+  flex: 0 0 550px;
+}
+
+.controls {
+  display: flex;
+  justify-content: space-between;
+}
+
+.filters,
+.collapse {
+  display: flex;
+  align-items: center;
+}
+.filters button,
+.collapse button {
+  color: #999;
+  border: none;
+  background: none;
+  cursor: pointer;
+  text-decoration: underline;
+}
+.filters button:hover,
+.collapse button:hover {
+  color: #ccc;
+}
+
+.filter__label {
+  margin-right: 10px;
+}
+
+      </style>
+    
   </head>
   <body>
     <h1 id="title">test_report.html</h1>
-    <p>Report generated on 02-Sep-2025 at 11:23:43 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a>
+    <p>Report generated on 02-Sep-2025 at 11:50:28 by <a href="https://pypi.python.org/pypi/pytest-html">pytest-html</a>
         v4.1.1</p>
     <div id="environment-header">
       <h2>Environment</h2>
@@ -61,7 +382,7 @@
         <h2>Summary</h2>
         <div class="additional-summary prefix">
         </div>
-        <p class="run-count">12 tests took 00:01:18.</p>
+        <p class="run-count">12 tests took 00:01:19.</p>
         <p class="filter">(Un)check the boxes to filter the results.</p>
         <div class="summary__reload">
           <div class="summary__reload__button hidden" onclick="location.reload()">
@@ -108,7 +429,7 @@
     </table>
   </body>
   <footer>
-    <div id="data-container" data-jsonblob="{&#34;environment&#34;: {&#34;Python&#34;: &#34;3.13.7&#34;, &#34;Platform&#34;: &#34;Windows-11-10.0.26100-SP0&#34;, &#34;Packages&#34;: {&#34;pytest&#34;: &#34;8.4.1&#34;, &#34;pluggy&#34;: &#34;1.6.0&#34;}, &#34;Plugins&#34;: {&#34;anyio&#34;: &#34;4.10.0&#34;, &#34;cov&#34;: &#34;6.2.1&#34;, &#34;html&#34;: &#34;4.1.1&#34;, &#34;metadata&#34;: &#34;3.1.1&#34;}, &#34;JAVA_HOME&#34;: &#34;C:\\Program Files\\Java\\jdk-24&#34;}, &#34;tests&#34;: {&#34;test_todo_automation.py::TestTodoAppAutomation::test_01_launch_application&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_01_launch_application&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_01_launch_application&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_02_connect_to_window&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_02_connect_to_window&#34;, &#34;duration&#34;: &#34;11 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_02_connect_to_window&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;11 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000002074B2B0F50&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000002074B23A660&amp;gt;\n\n    def test_02_connect_to_window(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test connecting to the main TodoApp window&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing window connection...&amp;quot;)\n    \n        # Connect to the main window\n        result = automator.connect_to_window()\n    \n        # Verify connection was successful\n&amp;gt;       assert result is True, &amp;quot;Failed to connect to TodoApp window&amp;quot;\nE       AssertionError: Failed to connect to TodoApp window\nE       assert None is True\n\ntest_todo_automation.py:54: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_03_add_single_todo_item&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_03_add_single_todo_item&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_03_add_single_todo_item&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000002074B15AD70&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000002074B23A660&amp;gt;\n\n    def test_03_add_single_todo_item(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test adding a single todo item&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing add single todo item...&amp;quot;)\n    \n        test_task = &amp;quot;Test task from pytest&amp;quot;\n    \n        # Add a todo item\n        result = automator.add_todo_item(test_task)\n    \n        # Verify addition was successful\n        assert result is True, &amp;quot;Failed to add todo item&amp;quot;\n    \n        # Verify the item appears in the list\n        todo_list = automator.get_todo_list()\n        assert len(todo_list) &amp;gt; 0, &amp;quot;No items found in todo list after adding&amp;quot;\n    \n        # Check if our test task is in the list\n&amp;gt;       task_found = any(test_task.replace(&amp;quot; &amp;quot;, &amp;quot;&amp;quot;).lower() in item.lower() for item in todo_list)\n                     ^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^^\n\ntest_todo_automation.py:80: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n.0 = &amp;lt;list_iterator object at 0x000002074B02F430&amp;gt;\n\n&amp;gt;   task_found = any(test_task.replace(&amp;quot; &amp;quot;, &amp;quot;&amp;quot;).lower() in item.lower() for item in todo_list)\n                                                           ^^^^^^^^^^\nE   AttributeError: &amp;#x27;dict&amp;#x27; object has no attribute &amp;#x27;lower&amp;#x27;\n\ntest_todo_automation.py:80: AttributeError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_04_add_multiple_todo_items&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_04_add_multiple_todo_items&#34;, &#34;duration&#34;: &#34;00:00:20&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_04_add_multiple_todo_items&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:20&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_05_get_todo_list&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_05_get_todo_list&#34;, &#34;duration&#34;: &#34;6 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_05_get_todo_list&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;6 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000002074B2C1490&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000002074B23A660&amp;gt;\n\n    def test_05_get_todo_list(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test retrieving the todo list&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing get todo list...&amp;quot;)\n    \n        # Get the todo list\n        todo_list = automator.get_todo_list()\n    \n        # Verify we get a list\n        assert isinstance(todo_list, list), f&amp;quot;Expected list, got {type(todo_list)}&amp;quot;\n        assert len(todo_list) &amp;gt; 0, &amp;quot;Todo list should not be empty after previous tests&amp;quot;\n    \n        # Verify all items are strings\n        for item in todo_list:\n&amp;gt;           assert isinstance(item, str), f&amp;quot;Todo item should be string, got {type(item)}: {item}&amp;quot;\nE           AssertionError: Todo item should be string, got &amp;lt;class &amp;#x27;dict&amp;#x27;&amp;gt;: {&amp;#x27;text&amp;#x27;: &amp;#x27;Testtaskfrompytest&amp;#x27;, &amp;#x27;checked&amp;#x27;: False, &amp;#x27;index&amp;#x27;: 0}\nE           assert False\nE            +  where False = isinstance({&amp;#x27;checked&amp;#x27;: False, &amp;#x27;index&amp;#x27;: 0, &amp;#x27;text&amp;#x27;: &amp;#x27;Testtaskfrompytest&amp;#x27;}, str)\n\ntest_todo_automation.py:125: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_06_mark_todo_complete_first_item&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_06_mark_todo_complete_first_item&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_06_mark_todo_complete_first_item&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_07_mark_multiple_todos_complete&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_07_mark_multiple_todos_complete&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_07_mark_multiple_todos_complete&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000002074B273350&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000002074B23A660&amp;gt;\n\n    def test_07_mark_multiple_todos_complete(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test marking multiple todo items as complete&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing mark multiple todos complete...&amp;quot;)\n    \n        # Get current todo list\n        todo_list = automator.get_todo_list()\n        items_to_mark = min(3, len(todo_list))  # Mark up to 3 items\n    \n        initial_checked_count = len(automator.checked_items)\n    \n        # Mark multiple items as complete\n        for i in range(items_to_mark):\n            result = automator.mark_todo_complete(i)\n            assert result is True, f&amp;quot;Failed to mark item {i} as complete&amp;quot;\n            time.sleep(0.3)  # Small delay between marks\n    \n        # Verify items were marked in internal tracking\n        final_checked_count = len(automator.checked_items)\n&amp;gt;       assert final_checked_count &amp;gt;= initial_checked_count + items_to_mark, \\\n            f&amp;quot;Expected at least {initial_checked_count + items_to_mark} checked items, got {final_checked_count}&amp;quot;\nE       AssertionError: Expected at least 4 checked items, got 3\nE       assert 3 &amp;gt;= (1 + 3)\n\ntest_todo_automation.py:165: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_08_delete_selected_todos&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_08_delete_selected_todos&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_08_delete_selected_todos&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_09_handle_dialogs&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_09_handle_dialogs&#34;, &#34;duration&#34;: &#34;00:00:12&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_09_handle_dialogs&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:12&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000002074B2CC850&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000002074B23A660&amp;gt;\n\n    def test_09_handle_dialogs(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test dialog handling functionality&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing dialog handling...&amp;quot;)\n    \n        # Add a todo item which might trigger a dialog\n        automator.add_todo_item(&amp;quot;Dialog test task&amp;quot;)\n        time.sleep(0.5)\n    \n        # Test dialog handling directly\n        result = automator.handle_dialogs()\n    \n        # Dialog handling should complete without error\n&amp;gt;       assert result is True, &amp;quot;handle_dialogs should return True&amp;quot;\nE       AssertionError: handle_dialogs should return True\nE       assert False is True\n\ntest_todo_automation.py:206: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_10_application_state_consistency&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_10_application_state_consistency&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_10_application_state_consistency&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_11_error_handling_invalid_index&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_11_error_handling_invalid_index&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_11_error_handling_invalid_index&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000002074B25E6C0&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000002074B23A660&amp;gt;\n\n    def test_11_error_handling_invalid_index(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test error handling with invalid todo item index&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing error handling with invalid index...&amp;quot;)\n    \n        todo_list = automator.get_todo_list()\n        invalid_index = len(todo_list) + 10  # Way beyond list bounds\n    \n        # Try to mark invalid index as complete\n        result = automator.mark_todo_complete(invalid_index)\n    \n        # Should handle gracefully and return False\n&amp;gt;       assert result is False, &amp;quot;Should return False for invalid index&amp;quot;\nE       AssertionError: Should return False for invalid index\nE       assert True is False\n\ntest_todo_automation.py:239: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_12_close_application&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_12_close_application&#34;, &#34;duration&#34;: &#34;00:00:15&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_12_close_application&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:15&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000002074BB09EF0&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000002074B23A660&amp;gt;\n\n    def test_12_close_application(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test closing the TodoApp application&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing application close...&amp;quot;)\n    \n        # Close the application\n        result = automator.close_app()\n    \n        # Verify close was successful\n&amp;gt;       assert result is True, &amp;quot;Failed to close TodoApp&amp;quot;\nE       AssertionError: Failed to close TodoApp\nE       assert None is True\n\ntest_todo_automation.py:251: AssertionError\n---------------------------- Captured log teardown -----------------------------\nERROR    todo_automation:todo_automation.py:355 Error closing app: {&amp;#x27;title&amp;#x27;: &amp;#x27;Todo List Application&amp;#x27;, &amp;#x27;backend&amp;#x27;: &amp;#x27;win32&amp;#x27;, &amp;#x27;process&amp;#x27;: 29300}&#34;}]}, &#34;renderCollapsed&#34;: [&#34;passed&#34;], &#34;initialSort&#34;: &#34;result&#34;, &#34;title&#34;: &#34;test_report.html&#34;}"></div>
+    <div id="data-container" data-jsonblob="{&#34;environment&#34;: {&#34;Python&#34;: &#34;3.13.7&#34;, &#34;Platform&#34;: &#34;Windows-11-10.0.26100-SP0&#34;, &#34;Packages&#34;: {&#34;pytest&#34;: &#34;7.4.0&#34;, &#34;pluggy&#34;: &#34;1.5.0&#34;}, &#34;Plugins&#34;: {&#34;anyio&#34;: &#34;4.10.0&#34;, &#34;langsmith&#34;: &#34;0.3.45&#34;, &#34;html&#34;: &#34;4.1.1&#34;, &#34;metadata&#34;: &#34;3.1.1&#34;}, &#34;JAVA_HOME&#34;: &#34;C:\\Program Files\\Java\\jdk-24&#34;}, &#34;tests&#34;: {&#34;test_todo_automation.py::TestTodoAppAutomation::test_01_launch_application&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_01_launch_application&#34;, &#34;duration&#34;: &#34;00:00:05&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_01_launch_application&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:05&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_02_connect_to_window&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_02_connect_to_window&#34;, &#34;duration&#34;: &#34;9 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_02_connect_to_window&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;9 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000001A0A7242E90&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000001A0A726E3C0&amp;gt;\n\n    def test_02_connect_to_window(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test connecting to the main TodoApp window&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing window connection...&amp;quot;)\n    \n        # Connect to the main window\n        result = automator.connect_to_window()\n    \n        # Verify connection was successful\n&amp;gt;       assert result is True, &amp;quot;Failed to connect to TodoApp window&amp;quot;\nE       AssertionError: Failed to connect to TodoApp window\nE       assert None is True\n\ntest_todo_automation.py:54: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_03_add_single_todo_item&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_03_add_single_todo_item&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_03_add_single_todo_item&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000001A0A7268B00&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000001A0A726E3C0&amp;gt;\n\n    def test_03_add_single_todo_item(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test adding a single todo item&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing add single todo item...&amp;quot;)\n    \n        test_task = &amp;quot;Test task from pytest&amp;quot;\n    \n        # Add a todo item\n        result = automator.add_todo_item(test_task)\n    \n        # Verify addition was successful\n        assert result is True, &amp;quot;Failed to add todo item&amp;quot;\n    \n        # Verify the item appears in the list\n        todo_list = automator.get_todo_list()\n        assert len(todo_list) &amp;gt; 0, &amp;quot;No items found in todo list after adding&amp;quot;\n    \n        # Check if our test task is in the list\n&amp;gt;       task_found = any(test_task.replace(&amp;quot; &amp;quot;, &amp;quot;&amp;quot;).lower() in item.lower() for item in todo_list)\n\ntest_todo_automation.py:80: \n_ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _ _\n\n.0 = &amp;lt;list_iterator object at 0x000001A0A7B325C0&amp;gt;\n\n&amp;gt;   task_found = any(test_task.replace(&amp;quot; &amp;quot;, &amp;quot;&amp;quot;).lower() in item.lower() for item in todo_list)\nE   AttributeError: &amp;#x27;dict&amp;#x27; object has no attribute &amp;#x27;lower&amp;#x27;\n\ntest_todo_automation.py:80: AttributeError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_04_add_multiple_todo_items&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_04_add_multiple_todo_items&#34;, &#34;duration&#34;: &#34;00:00:20&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_04_add_multiple_todo_items&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:20&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_05_get_todo_list&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_05_get_todo_list&#34;, &#34;duration&#34;: &#34;9 ms&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_05_get_todo_list&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;9 ms&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000001A0A722BBF0&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000001A0A726E3C0&amp;gt;\n\n    def test_05_get_todo_list(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test retrieving the todo list&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing get todo list...&amp;quot;)\n    \n        # Get the todo list\n        todo_list = automator.get_todo_list()\n    \n        # Verify we get a list\n        assert isinstance(todo_list, list), f&amp;quot;Expected list, got {type(todo_list)}&amp;quot;\n        assert len(todo_list) &amp;gt; 0, &amp;quot;Todo list should not be empty after previous tests&amp;quot;\n    \n        # Verify all items are strings\n        for item in todo_list:\n&amp;gt;           assert isinstance(item, str), f&amp;quot;Todo item should be string, got {type(item)}: {item}&amp;quot;\nE           AssertionError: Todo item should be string, got &amp;lt;class &amp;#x27;dict&amp;#x27;&amp;gt;: {&amp;#x27;text&amp;#x27;: &amp;#x27;Testtaskfrompytest&amp;#x27;, &amp;#x27;checked&amp;#x27;: False, &amp;#x27;index&amp;#x27;: 0}\nE           assert False\nE            +  where False = isinstance({&amp;#x27;checked&amp;#x27;: False, &amp;#x27;index&amp;#x27;: 0, &amp;#x27;text&amp;#x27;: &amp;#x27;Testtaskfrompytest&amp;#x27;}, str)\n\ntest_todo_automation.py:125: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_06_mark_todo_complete_first_item&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_06_mark_todo_complete_first_item&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_06_mark_todo_complete_first_item&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_07_mark_multiple_todos_complete&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_07_mark_multiple_todos_complete&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_07_mark_multiple_todos_complete&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000001A0A727FCE0&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000001A0A726E3C0&amp;gt;\n\n    def test_07_mark_multiple_todos_complete(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test marking multiple todo items as complete&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing mark multiple todos complete...&amp;quot;)\n    \n        # Get current todo list\n        todo_list = automator.get_todo_list()\n        items_to_mark = min(3, len(todo_list))  # Mark up to 3 items\n    \n        initial_checked_count = len(automator.checked_items)\n    \n        # Mark multiple items as complete\n        for i in range(items_to_mark):\n            result = automator.mark_todo_complete(i)\n            assert result is True, f&amp;quot;Failed to mark item {i} as complete&amp;quot;\n            time.sleep(0.3)  # Small delay between marks\n    \n        # Verify items were marked in internal tracking\n        final_checked_count = len(automator.checked_items)\n&amp;gt;       assert final_checked_count &amp;gt;= initial_checked_count + items_to_mark, \\\n            f&amp;quot;Expected at least {initial_checked_count + items_to_mark} checked items, got {final_checked_count}&amp;quot;\nE       AssertionError: Expected at least 4 checked items, got 3\nE       assert 3 &amp;gt;= (1 + 3)\n\ntest_todo_automation.py:165: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_08_delete_selected_todos&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_08_delete_selected_todos&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_08_delete_selected_todos&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_09_handle_dialogs&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_09_handle_dialogs&#34;, &#34;duration&#34;: &#34;00:00:12&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_09_handle_dialogs&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:12&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000001A0A7285850&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000001A0A726E3C0&amp;gt;\n\n    def test_09_handle_dialogs(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test dialog handling functionality&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing dialog handling...&amp;quot;)\n    \n        # Add a todo item which might trigger a dialog\n        automator.add_todo_item(&amp;quot;Dialog test task&amp;quot;)\n        time.sleep(0.5)\n    \n        # Test dialog handling directly\n        result = automator.handle_dialogs()\n    \n        # Dialog handling should complete without error\n&amp;gt;       assert result is True, &amp;quot;handle_dialogs should return True&amp;quot;\nE       AssertionError: handle_dialogs should return True\nE       assert False is True\n\ntest_todo_automation.py:206: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_10_application_state_consistency&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Passed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_10_application_state_consistency&#34;, &#34;duration&#34;: &#34;00:00:06&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Passed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_10_application_state_consistency&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:06&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;No log output captured.&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_11_error_handling_invalid_index&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_11_error_handling_invalid_index&#34;, &#34;duration&#34;: &#34;00:00:02&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_11_error_handling_invalid_index&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:02&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000001A0A7B04230&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000001A0A726E3C0&amp;gt;\n\n    def test_11_error_handling_invalid_index(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test error handling with invalid todo item index&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing error handling with invalid index...&amp;quot;)\n    \n        todo_list = automator.get_todo_list()\n        invalid_index = len(todo_list) + 10  # Way beyond list bounds\n    \n        # Try to mark invalid index as complete\n        result = automator.mark_todo_complete(invalid_index)\n    \n        # Should handle gracefully and return False\n&amp;gt;       assert result is False, &amp;quot;Should return False for invalid index&amp;quot;\nE       AssertionError: Should return False for invalid index\nE       assert True is False\n\ntest_todo_automation.py:239: AssertionError\n&#34;}], &#34;test_todo_automation.py::TestTodoAppAutomation::test_12_close_application&#34;: [{&#34;extras&#34;: [], &#34;result&#34;: &#34;Failed&#34;, &#34;testId&#34;: &#34;test_todo_automation.py::TestTodoAppAutomation::test_12_close_application&#34;, &#34;duration&#34;: &#34;00:00:15&#34;, &#34;resultsTableRow&#34;: [&#34;&lt;td class=\&#34;col-result\&#34;&gt;Failed&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-testId\&#34;&gt;test_todo_automation.py::TestTodoAppAutomation::test_12_close_application&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-duration\&#34;&gt;00:00:15&lt;/td&gt;&#34;, &#34;&lt;td class=\&#34;col-links\&#34;&gt;&lt;/td&gt;&#34;], &#34;log&#34;: &#34;self = &amp;lt;test_todo_automation.TestTodoAppAutomation object at 0x000001A0A7B0D550&amp;gt;\nautomator = &amp;lt;todo_automation.TodoAppAutomator object at 0x000001A0A726E3C0&amp;gt;\n\n    def test_12_close_application(self, automator):\n        &amp;quot;&amp;quot;&amp;quot;Test closing the TodoApp application&amp;quot;&amp;quot;&amp;quot;\n        logger.info(&amp;quot;Testing application close...&amp;quot;)\n    \n        # Close the application\n        result = automator.close_app()\n    \n        # Verify close was successful\n&amp;gt;       assert result is True, &amp;quot;Failed to close TodoApp&amp;quot;\nE       AssertionError: Failed to close TodoApp\nE       assert None is True\n\ntest_todo_automation.py:251: AssertionError\n---------------------------- Captured log teardown -----------------------------\nERROR    todo_automation:todo_automation.py:355 Error closing app: {&amp;#x27;title&amp;#x27;: &amp;#x27;Todo List Application&amp;#x27;, &amp;#x27;backend&amp;#x27;: &amp;#x27;win32&amp;#x27;, &amp;#x27;process&amp;#x27;: 26264}&#34;}]}, &#34;renderCollapsed&#34;: [&#34;passed&#34;], &#34;initialSort&#34;: &#34;result&#34;, &#34;title&#34;: &#34;test_report.html&#34;}"></div>
     <script>
       (function(){function r(e,n,t){function o(i,f){if(!n[i]){if(!e[i]){var c="function"==typeof require&&require;if(!f&&c)return c(i,!0);if(u)return u(i,!0);var a=new Error("Cannot find module '"+i+"'");throw a.code="MODULE_NOT_FOUND",a}var p=n[i]={exports:{}};e[i][0].call(p.exports,function(r){var n=e[i][1][r];return o(n||r)},p,p.exports,r,e,n,t)}return n[i].exports}for(var u="function"==typeof require&&require,i=0;i<t.length;i++)o(t[i]);return o}return r})()({1:[function(require,module,exports){
 const { getCollapsedCategory, setCollapsedIds } = require('./storage.js')

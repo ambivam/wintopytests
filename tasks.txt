@@ -1,4 +1,4 @@
-Writeprojectproposal
-Reviewcodechanges
-Updateunittests
-Deploytoproduction
+Testtaskfrompytest
+Firstpytesttask
+Secondpytesttask
+Thirdpytesttask

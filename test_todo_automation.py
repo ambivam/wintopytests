@@ -154,6 +154,12 @@ class TestTodoAppAutomation:
         
         initial_checked_count = len(automator.checked_items)
         
+        # Count how many new items we'll actually mark (not already checked)
+        new_items_to_mark = 0
+        for i in range(items_to_mark):
+            if i not in automator.checked_items:
+                new_items_to_mark += 1
+        
         # Mark multiple items as complete
         for i in range(items_to_mark):
             result = automator.mark_todo_complete(i)
@@ -162,8 +168,9 @@ class TestTodoAppAutomation:
         
         # Verify items were marked in internal tracking
         final_checked_count = len(automator.checked_items)
-        assert final_checked_count >= initial_checked_count + items_to_mark, \
-            f"Expected at least {initial_checked_count + items_to_mark} checked items, got {final_checked_count}"
+        expected_count = initial_checked_count + new_items_to_mark
+        assert final_checked_count >= expected_count, \
+            f"Expected at least {expected_count} checked items, got {final_checked_count}"
         
         logger.info("✓ Mark multiple todos complete test passed")
     
