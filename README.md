@@ -174,11 +174,11 @@ test_todo_automation.py::TestTodoAppAutomation::test_12_close_application PASSED
 
 ### HTML Report with Log Capture
 ```bash
-# Generate HTML report with captured logs
-python -m pytest test_todo_automation.py -v --html=test_report.html --self-contained-html --capture=no
-
-# Alternative: Generate report with log output
+# Generate HTML report with captured logs (recommended)
 python -m pytest test_todo_automation.py -v --html=test_report.html --self-contained-html -s
+
+# Alternative: Generate report without output capture
+python -m pytest test_todo_automation.py -v --html=test_report.html --self-contained-html --capture=no
 ```
 
 The HTML report includes:
