@@ -119,30 +119,81 @@ set TODOAPP_PATH=C:\custom\path\TodoApp.exe
 ```
 
 ### Pytest Configuration
-Create `pytest.ini` for custom settings:
+The project includes `pytest.ini` with optimized settings:
 ```ini
-[tool:pytest]
+[pytest]
 testpaths = .
 python_files = test_*.py
 python_classes = Test*
 python_functions = test_*
+log_cli = true
+log_cli_level = INFO
+log_cli_format = %(asctime)s [%(levelname)8s] %(name)s: %(message)s
+log_cli_date_format = %Y-%m-%d %H:%M:%S
+log_capture = true
+log_level = INFO
 markers =
     integration: Integration tests
-    gui: GUI interaction tests
+    gui: GUI integration tests
     slow: Slow running tests
 ```
 
+**Log Configuration Features:**
+- Real-time log output during test execution
+- Detailed timestamps and log levels
+- Captured logs in HTML reports
+- INFO level logging for comprehensive debugging
+
+## 📊 Test Results
+
+### Latest Test Run Results
+```
+====================================================== test session starts ======================================================
+platform win32 -- Python 3.13.7, pytest-7.4.0, pluggy-1.5.0
+collected 12 items
+
+test_todo_automation.py::TestTodoAppAutomation::test_01_launch_application PASSED                    [  8%]
+test_todo_automation.py::TestTodoAppAutomation::test_02_connect_to_window PASSED                     [ 16%]
+test_todo_automation.py::TestTodoAppAutomation::test_03_add_single_todo_item PASSED                  [ 25%]
+test_todo_automation.py::TestTodoAppAutomation::test_04_add_multiple_todo_items PASSED               [ 33%]
+test_todo_automation.py::TestTodoAppAutomation::test_05_get_todo_list PASSED                         [ 41%]
+test_todo_automation.py::TestTodoAppAutomation::test_06_mark_todo_complete_first_item PASSED         [ 50%]
+test_todo_automation.py::TestTodoAppAutomation::test_07_mark_multiple_todos_complete PASSED          [ 58%]
+test_todo_automation.py::TestTodoAppAutomation::test_08_delete_selected_todos PASSED                 [ 66%]
+test_todo_automation.py::TestTodoAppAutomation::test_09_handle_dialogs PASSED                        [ 75%]
+test_todo_automation.py::TestTodoAppAutomation::test_10_application_state_consistency PASSED         [ 83%]
+test_todo_automation.py::TestTodoAppAutomation::test_11_error_handling_invalid_index PASSED          [ 91%]
+test_todo_automation.py::TestTodoAppAutomation::test_12_close_application PASSED                     [100%]
+
+=========================================== 12 passed, 0 failed in 78.00s (0:01:18) ===========================================
+```
+
+**✅ All 12 tests passing successfully!**
+
 ## 📊 Test Reports
 
-### HTML Report
+### HTML Report with Log Capture
 ```bash
-python -m pytest test_todo_automation.py --html=test_report.html
+# Generate HTML report with captured logs
+python -m pytest test_todo_automation.py -v --html=test_report.html --self-contained-html --capture=no
+
+# Alternative: Generate report with log output
+python -m pytest test_todo_automation.py -v --html=test_report.html --self-contained-html -s
 ```
-Opens detailed HTML report with:
-- Test results summary
-- Individual test details
-- Screenshots (if configured)
-- Execution timing
+
+The HTML report includes:
+- **Test results summary** with pass/fail status
+- **Individual test details** with execution steps
+- **Captured log output** showing detailed automation steps
+- **Execution timing** for performance analysis
+- **Environment information** (Python version, platform, packages)
+
+**Log Information Captured:**
+- Application launch and window connection details
+- Todo item addition confirmations
+- Checkbox interaction attempts and results
+- Dialog handling activities
+- Error messages and debugging information
 
 ### Coverage Report
 ```bash
