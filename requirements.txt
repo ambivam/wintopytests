@@ -1,0 +1,22 @@
+# Core pywinauto library for Windows desktop automation
+pywinauto>=0.6.8
+
+# Additional dependencies for enhanced functionality
+pillow>=9.0.0               # Image processing for screenshot comparisons
+psutil>=5.8.0               # Process and system utilities
+comtypes>=1.1.0             # COM interface support for Windows applications
+six>=1.15.0                 # Python 2/3 compatibility utilities
+
+# Optional but recommended packages
+pygetwindow>=0.0.8          # Cross-platform window management
+pyscreeze>=0.1.28           # Screenshot functionality
+pyautogui>=0.9.50           # Additional GUI automation capabilities
+
+# Development and testing tools (optional)
+pytest>=7.0.0              # Testing framework
+pytest-cov>=4.0.0          # Coverage reporting
+black>=22.0.0               # Code formatting
+flake8>=5.0.0               # Code linting
+
+# Logging and debugging
+colorlog>=6.0.0             # Colored logging output
