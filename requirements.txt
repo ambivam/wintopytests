@@ -2,21 +2,40 @@
 pywinauto>=0.6.8
 
 # Additional dependencies for enhanced functionality
-pillow>=9.0.0               # Image processing for screenshot comparisons
+pillow>=8.3.2               # Image processing for screenshot comparisons
 psutil>=5.8.0               # Process and system utilities
-comtypes>=1.1.0             # COM interface support for Windows applications
-six>=1.15.0                 # Python 2/3 compatibility utilities
+comtypes>=1.1.10             # COM interface support for Windows applications
+six>=1.16.0                 # Python 2/3 compatibility utilities
 
 # Optional but recommended packages
-pygetwindow>=0.0.8          # Cross-platform window management
+pygetwindow>=0.0.9          # Cross-platform window management
+pymsgbox>=1.0.9
+pytweening>=1.0.4
 pyscreeze>=0.1.28           # Screenshot functionality
-pyautogui>=0.9.50           # Additional GUI automation capabilities
+pyautogui>=0.9.53           # Additional GUI automation capabilities
+pywin32>=227
 
-# Development and testing tools (optional)
-pytest>=7.0.0              # Testing framework
-pytest-cov>=4.0.0          # Coverage reporting
+# Additional dependencies for robust automation
+keyboard>=0.13.5
+mouse>=0.7.1
+
+# Development and debugging tools
+ipython>=7.25.0
+jupyter>=1.0.0
+
+# Logging and configuration
+colorlog>=6.4.1
+pyyaml>=5.4.1
+
+# Testing framework
+pytest>=6.2.4
+pytest-html>=3.1.1
+pytest-cov>=2.12.1
+unittest2>=1.1.0
+
+# Image processing for screenshots
+opencv-python>=4.5.3.560               # Image processing for screenshots
+
+# Code formatting and linting
 black>=22.0.0               # Code formatting
 flake8>=5.0.0               # Code linting
-
-# Logging and debugging
-colorlog>=6.0.0             # Colored logging output

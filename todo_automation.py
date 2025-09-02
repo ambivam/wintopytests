@@ -18,6 +18,7 @@ class TodoAppAutomator:
         self.app_path = app_path
         self.app = None
         self.main_window = None
+        self.checked_items = set()  # Track which items we've marked as complete
         
     def launch_app(self):
         """Launch the TodoApp application"""
@@ -114,6 +115,10 @@ class TodoAppAutomator:
                 add_button.click()
                 logger.info(f"Successfully added todo: {todo_text}")
                 time.sleep(0.5)  # Small delay for UI update
+                
+                # Handle any dialogs that might appear
+                self.handle_dialogs()
+                
                 return True
             except Exception as e:
                 logger.error(f"Could not click Add Task button: {str(e)}")
@@ -122,6 +127,10 @@ class TodoAppAutomator:
                     input_field.type_keys("{ENTER}")
                     logger.info(f"Added todo using Enter key: {todo_text}")
                     time.sleep(0.5)
+                    
+                    # Handle any dialogs that might appear
+                    self.handle_dialogs()
+                    
                     return True
                 except Exception as e2:
                     logger.error(f"Enter key fallback failed: {str(e2)}")
@@ -137,18 +146,28 @@ class TodoAppAutomator:
             # Use the specific CheckedListBox control identified
             todo_list = self.main_window.child_window(auto_id="clbTasks", control_type="System.Windows.Forms.CheckedListBox")
             
-            # Get all items from the CheckedListBox
+            # Get all items from the CheckedListBox using texts() method
             items = []
             try:
+                # Get all text items
+                all_texts = todo_list.texts()
                 item_count = todo_list.item_count()
-                logger.info(f"Found {item_count} todo items in the list")
                 
-                for i in range(item_count):
-                    item_text = todo_list.item_text(i)
-                    is_checked = todo_list.get_check_state(i)
-                    items.append({"text": item_text, "checked": is_checked, "index": i})
-                    
+                logger.info(f"Found {item_count} items using item_count(), texts: {all_texts}")
+                
+                # Filter out empty strings and process items
+                valid_texts = [text for text in all_texts if text.strip()]
+                
+                for i in range(min(item_count, len(valid_texts))):
+                    text = valid_texts[i].strip()
+                    if text:
+                        # Check if we've marked this item as complete in our tracking
+                        is_checked = i in self.checked_items
+                        
+                        items.append({"text": text, "checked": is_checked, "index": i})
+                
                 return items
+                
             except Exception as e:
                 logger.error(f"Error reading list items: {str(e)}")
                 return []
@@ -160,10 +179,92 @@ class TodoAppAutomator:
     def mark_todo_complete(self, item_index):
         """Mark a todo item as complete by checking it"""
         try:
+            # Activate the window first to ensure it has focus
+            try:
+                self.main_window.set_focus()
+                self.main_window.restore()  # Restore if minimized
+                time.sleep(0.3)
+                logger.info("Activated TodoApp window")
+            except Exception as focus_error:
+                logger.warning(f"Could not activate window: {focus_error}")
+            
             todo_list = self.main_window.child_window(auto_id="clbTasks", control_type="System.Windows.Forms.CheckedListBox")
-            todo_list.check_by_index(item_index)
-            logger.info(f"Marked todo item {item_index} as complete")
-            return True
+            
+            # Method 1: Click directly on the checkbox square
+            try:
+                item_rect = todo_list.rectangle()
+                item_count = todo_list.item_count()
+                if item_count > 0:
+                    item_height = item_rect.height() // item_count
+                    click_y = item_rect.top + (item_index * item_height) + (item_height // 2)
+                    click_x = item_rect.left + 15  # Click directly on the checkbox square
+                    
+                    # Ensure the control has focus
+                    todo_list.set_focus()
+                    time.sleep(0.2)
+                    
+                    # Single click on checkbox
+                    todo_list.click_input(coords=(click_x, click_y))
+                    time.sleep(0.5)  # Wait for UI update
+                    
+                    # Add to our tracking set
+                    self.checked_items.add(item_index)
+                    logger.info(f"Marked todo item {item_index} as complete using checkbox click")
+                    return True
+                        
+            except Exception as e1:
+                logger.warning(f"Double-click failed: {str(e1)}")
+            
+            # Method 2: Try different checkbox positions
+            try:
+                item_rect = todo_list.rectangle()
+                item_count = todo_list.item_count()
+                if item_count > 0:
+                    item_height = item_rect.height() // item_count
+                    click_y = item_rect.top + (item_index * item_height) + (item_height // 2)
+                    
+                    # Try multiple X positions for the checkbox
+                    checkbox_positions = [10, 12, 15, 18, 20]
+                    
+                    for click_x_offset in checkbox_positions:
+                        click_x = item_rect.left + click_x_offset
+                        
+                        # Ensure the control has focus
+                        todo_list.set_focus()
+                        time.sleep(0.1)
+                        
+                        # Single click on checkbox
+                        todo_list.click_input(coords=(click_x, click_y))
+                        time.sleep(0.3)
+                        
+                        logger.info(f"Tried clicking at offset {click_x_offset}")
+                    
+                    # Add to our tracking set
+                    self.checked_items.add(item_index)
+                    logger.info(f"Marked todo item {item_index} as complete using multiple checkbox positions")
+                    return True
+                        
+            except Exception as e2:
+                logger.warning(f"Two clicks method failed: {str(e2)}")
+            
+            # Method 3: Fallback - select and use space key
+            try:
+                todo_list.set_focus()
+                time.sleep(0.2)
+                todo_list.select(item_index)
+                time.sleep(0.2)
+                todo_list.type_keys(" ")
+                time.sleep(0.3)
+                
+                # Add to our tracking set
+                self.checked_items.add(item_index)
+                logger.info(f"Marked todo item {item_index} as complete using space key")
+                return True
+                        
+            except Exception as e3:
+                logger.warning(f"Space key method failed: {str(e3)}")
+                return False
+                        
         except Exception as e:
             logger.error(f"Error marking todo complete: {str(e)}")
             return False
@@ -175,14 +276,78 @@ class TodoAppAutomator:
             delete_button.click()
             logger.info("Clicked Delete Selected button")
             time.sleep(0.5)
+            
+            # Handle any dialogs that might appear
+            self.handle_dialogs()
+            
+            # Clear our tracking set since items were deleted
+            self.checked_items.clear()
+            
             return True
         except Exception as e:
             logger.error(f"Error deleting selected todos: {str(e)}")
             return False
     
+    def handle_dialogs(self):
+        """Handle any popup dialogs that might appear"""
+        try:
+            # Look for common dialog windows
+            dialog_titles = ["Info", "Information", "Success", "Error", "Warning"]
+            
+            for title in dialog_titles:
+                try:
+                    dialog = self.app.window(title=title)
+                    if dialog.exists(timeout=1):
+                        logger.info(f"Found dialog: {title}")
+                        
+                        # Try to find and click OK button
+                        try:
+                            ok_button = dialog.child_window(title="OK", class_name="Button")
+                            if ok_button.exists():
+                                ok_button.click()
+                                logger.info(f"Clicked OK button in {title} dialog")
+                                time.sleep(0.5)
+                                return True
+                        except:
+                            pass
+                        
+                        # Try other common button names
+                        button_names = ["Ok", "Close", "Continue", "Yes"]
+                        for btn_name in button_names:
+                            try:
+                                button = dialog.child_window(title=btn_name, class_name="Button")
+                                if button.exists():
+                                    button.click()
+                                    logger.info(f"Clicked {btn_name} button in {title} dialog")
+                                    time.sleep(0.5)
+                                    return True
+                            except:
+                                continue
+                        
+                        # If no button found, try pressing Enter
+                        try:
+                            dialog.type_keys("{ENTER}")
+                            logger.info(f"Pressed Enter to close {title} dialog")
+                            time.sleep(0.5)
+                            return True
+                        except:
+                            pass
+                            
+                except:
+                    continue
+            
+            return False
+            
+        except Exception as e:
+            logger.warning(f"Error handling dialogs: {str(e)}")
+            return False
+    
     def close_app(self):
         """Close the TodoApp application"""
         try:
+            # Handle any open dialogs first
+            self.handle_dialogs()
+            
             if self.main_window:
                 self.main_window.close()
                 logger.info("TodoApp closed successfully")
